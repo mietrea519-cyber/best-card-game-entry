@@ -1,3 +1,10 @@
+// Emberfall Duels — an original three-lane card duel against The Warden:
+// summon creatures into lanes, pair suits for Resonance, hunt element
+// advantage (Ember burns Thorn, Thorn chokes Tide, Tide douses Ember),
+// and bring the Warden from 24 life to zero before it does the same to you.
+// The game itself is plain static files under game/ (index.html, style.css,
+// cards.js, engine.js, ai.js, ui.js); this entrypoint hands it in.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
