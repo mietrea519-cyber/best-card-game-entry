@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a lane card duel</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="Emberfall Duels card game">
+  <div id="table-glow"></div>
+
+  <!-- Enemy hero bar -->
+  <header class="hero-bar enemy-bar">
+    <div class="hero-badge warden-badge" id="enemy-hero" title="The Warden">
+      <span class="hero-face">♚</span>
+      <span class="hero-meta"><b>THE WARDEN</b><small id="enemy-intent">weighs the lanes…</small></span>
+      <span class="life-orb enemy-life" id="enemy-life">24</span>
+    </div>
+    <div class="enemy-hand" id="enemy-hand" aria-label="Warden hand (face down)"></div>
+    <div class="pile-counts" id="enemy-piles"></div>
+  </header>
+
+  <!-- The three lanes -->
+  <section id="board" aria-label="Battle lanes">
+    <div class="lane-row enemy-row" id="enemy-row"></div>
+    <div class="lane-divider"><span>▲ EMBER burns ◆ THORN &nbsp;·&nbsp; ◆ THORN chokes ● TIDE &nbsp;·&nbsp; ● TIDE douses ▲ EMBER &nbsp;·&nbsp; pair a suit for RESONANCE +1 ATK</span></div>
+    <div class="lane-row player-row" id="player-row"></div>
+  </section>
+
+  <!-- Player hero bar + controls -->
+  <footer class="hero-bar player-bar">
+    <div class="hero-badge player-badge" id="player-hero" title="You">
+      <span class="hero-face">♔</span>
+      <span class="hero-meta"><b>YOU</b><small id="player-note">your move</small></span>
+      <span class="life-orb player-life" id="player-life">24</span>
+    </div>
+    <div class="energy-wrap" title="Energy">
+      <div class="energy-pips" id="energy-pips"></div>
+      <div class="energy-label" id="energy-label">3 / 3 energy</div>
+    </div>
+    <div class="pile-counts" id="player-piles"></div>
+    <button id="end-turn" type="button">END TURN ⚔</button>
+  </footer>
+
+  <!-- Player hand -->
+  <section id="hand" aria-label="Your hand"></section>
+  <div id="hint">Click a card, then a glowing lane. Keys 1–7 select · Q W E place · Space ends turn.</div>
+  <aside id="log" aria-live="polite"></aside>
+  <div id="banner" aria-live="polite"></div>
+  <div id="fx-layer"></div>
+
+  <!-- Title / win / loss overlay -->
+  <section id="overlay">
+    <div class="overlay-card">
+      <div class="title-suits"><span class="suit-ember">▲</span><span class="suit-tide">●</span><span class="suit-thorn">◆</span><span class="suit-star">★</span></div>
+      <h1 id="overlay-title">EMBERFALL<br>DUELS</h1>
+      <p id="overlay-text">Summon creatures into three lanes. They strike across
+      their lane — an empty lane means the hero takes the hit. Pair suits for
+      Resonance, hunt element advantage, and bring the Warden from 24 life to zero.</p>
+      <div class="how-row">
+        <span><b>1</b> Pick a card</span><span><b>2</b> Choose a lane</span><span><b>3</b> End turn — lanes clash</span>
+      </div>
+      <button id="overlay-button" type="button">⚔ &nbsp;START THE DUEL</button>
+      <p class="overlay-foot">Mouse or keyboard · 24 life each · energy grows every turn</p>
+    </div>
+  </section>
+</main>
+<!-- Classic scripts in dependency order, so the game also opens from file:// -->
+<script src="./cards.js"></script>
+<script src="./engine.js"></script>
+<script src="./ai.js"></script>
+<script src="./ui.js"></script>
+</body>
+</html>
